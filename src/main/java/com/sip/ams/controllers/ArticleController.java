@@ -46,22 +46,25 @@ public class ArticleController {
 	}
 
 	@PostMapping("/{idProvider}")
-	@Operation(summary = "Ajout d'un nouvel acticle")
+	@Operation(summary = "Ajout d'un nouvel article")
 	@ApiResponses(value = { @ApiResponse(responseCode = "201", description = "Insertion avec succès"),
 			@ApiResponse(responseCode = "500", description = "Problème lors de l'insertion") })
-
-	public ResponseEntity<Article> saveArticle(@RequestBody Article article,
-			@PathVariable("idProvider") int idProvider) {
+	public ResponseEntity<Article> saveArticle(@RequestBody ArticleDTO articleDto,
+											   @PathVariable("idProvider") int idProvider) {
 
 		Optional<Provider> optProvider = this.providerService.getProviderById(idProvider);
 
 		if (optProvider.isEmpty())
 			return ResponseEntity.notFound().build();
 		else {
-
 			Provider provider = optProvider.get();
 
+			// Create Article from DTO and Provider
+			Article article = new Article();
+			article.setLibelle(articleDto.getLibelle());
+			article.setPrice(articleDto.getPrice());
 			article.setProvider(provider);
+
 			return new ResponseEntity<>(this.articleService.saveArticle(article), HttpStatus.CREATED);
 		}
 	}

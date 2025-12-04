@@ -97,6 +97,7 @@ public class SecurityConfiguration {
 	        .authorizeHttpRequests(auth -> 
 	          auth.requestMatchers("/api/auth/**").permitAll()
 	          .requestMatchers("/api/roles/**").permitAll()
+					  .requestMatchers("api/contacts/**").permitAll()
 	              .anyRequest().authenticated()
 	        );
 	    
