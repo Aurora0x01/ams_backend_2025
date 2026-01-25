@@ -1,9 +1,6 @@
 name: Backend CI - Build, Test & Docker Image
 
 on:
-  push:
-    branches:
-      - phase1
   pull_request:
     branches:
       - main
@@ -25,7 +22,7 @@ jobs:
           cache: maven
 
       - name: Build and run unit tests
-        run: mvn clean install -DskipTests
+        run: mvn test
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
