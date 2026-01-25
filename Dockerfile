@@ -1,5 +1,5 @@
 # Utiliser l'image officielle Maven comme étape de construction
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-21 AS build
 # Définir le répertoire de travail à /app dans le conteneur
 WORKDIR /app
 
@@ -13,7 +13,7 @@ COPY src ./src
 RUN mvn clean install -DskipTests
 
 # Utiliser l'image officielle OpenJDK comme étape d'exécution
-FROM eclipse-temurin:17-jdk-alpine
+FROM eclipse-temurin:21-jdk-alpine
 
 # Définir le répertoire de travail à /app dans le conteneur
 WORKDIR /app
