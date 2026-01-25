@@ -5,6 +5,8 @@ on:
     types: [closed]
     branches:
       - main
+permissions:
+  contents: write
 
 jobs:
   promote-release:
@@ -37,7 +39,8 @@ jobs:
 
       - name: Create Git tag v1.0.0
         run: |
-          git config user.name "farah"
-          git config user.email "farahmemmi4@gmail.com"
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
           git tag v1.0.0
           git push origin v1.0.0
+      
